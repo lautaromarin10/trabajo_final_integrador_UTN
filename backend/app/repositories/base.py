@@ -15,6 +15,7 @@ class Repository(Generic[T]):
 
     def add(self, entity: T) -> T:
         self.session.add(entity)
+        self.session.flush()
         return entity
 
     def get(self, entity_id: int) -> T | None:
