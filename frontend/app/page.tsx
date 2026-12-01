@@ -12,7 +12,7 @@ export default function Home() {
           <Badge variant={"secondary"} className="mb-2">
             <Stars className="text-yellow-700" /> 4.8 en Google Reviews
           </Badge>
-          <h1 className="title-xxl xl:text-5xl mb-2 text-balance [@media(orientation:landscape)_and_(max-height:500px)]:text-[clamp(1.5rem,4vw,1.875rem)]">
+          <h1 className="title-xxl mb-2 text-balance [@media(orientation:landscape)_and_(max-height:500px)]:text-[clamp(1.5rem,4vw,1.875rem)]">
             Tus próximas vacaciones son en Lumatha Hotel
           </h1>
           <p className="text-pretty">

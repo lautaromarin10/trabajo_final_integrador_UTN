@@ -51,7 +51,7 @@
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
-  --card: oklch(0.98 0 0);
+  --card: oklch(0.995 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
@@ -134,7 +134,7 @@
 }
 
 .container.mx-auto {
-  @apply px-4 max-w-4xl;
+  @apply px-4 max-w-6xl;
 }
 
 p {
@@ -142,7 +142,7 @@ p {
 }
 
 @utility title-xxl {
-  @apply text-3xl sm:text-4xl;
+  @apply text-3xl sm:text-5xl;
 }
 
 @utility title-xl {
@@ -163,4 +163,8 @@ p {
 
 @utility min-h-screen-and-header {
   @apply min-h-[calc(100svh-5rem)];
+}
+
+@utility card {
+  @apply bg-card p-6 sm:p-8 border rounded-lg;
 }

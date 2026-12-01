@@ -4,13 +4,14 @@ import "@/styles/globals.css";
 import { cn } from "@/lib/utils";
 import Header from "@/components/globals/Header";
 import { Providers } from "./Providers";
+import { generateMetadata } from "@/utils/globals/generateMetadata";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
-export const metadata: Metadata = {
-  title: "Reservas | UTN",
-  description: "Proyecto final integrador sobre reservas hoteleras",
-};
+export const metadata: Metadata = generateMetadata({
+  title: "Lumatha Hotel",
+  description: "Tus próximas vacaciones son en Lumatha Hotel",
+});
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -1,15 +1,21 @@
 import SignInForm from "@/components/auth/SignInForm";
 import Logo from "@/components/globals/Logo";
+import { generateMetadata } from "@/utils/globals/generateMetadata";
 import Link from "next/link";
+
+export const metadata = generateMetadata({
+  title: "Iniciar sesión",
+  description: "Inicia sesión en tu cuenta para reservar hoteles",
+});
 
 const Page = () => {
   return (
     <section className="container flex-col min-h-screen-and-header mx-auto flex justify-center items-center">
       <div className="mb-6 flex items-center flex-col">
         <Logo />
-        <h1 className="title-lg">Iniciar sesión</h1>
+        <h1 className="title-xl">Iniciar sesión</h1>
       </div>
-      <div className="flex flex-col items-center border-2 border-muted rounded-2xl min-h-fit w-full max-w-sm p-4 sm:p-8">
+      <div className="card flex flex-col items-center min-h-fit w-full max-w-sm">
         <SignInForm />
         <div className="mt-4">
           <p className="text-sm">
