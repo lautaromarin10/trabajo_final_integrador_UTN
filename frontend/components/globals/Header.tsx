@@ -1,19 +1,16 @@
 "use client";
 
+import { useCurrentUser } from "@/hooks/auth/useCurrentUser";
 import Logo from "./Logo";
-import { usePathname } from "next/navigation";
 import Logout from "./Logout";
 
 const Header = () => {
-  const pathname = usePathname();
-  const isAuthenticatedRoute =
-    pathname.startsWith("/admin") || pathname.startsWith("/user");
-
+  const { data: user } = useCurrentUser();
   return (
     <header className="bg-transparent sticky top-0 w-screen z-90">
       <div className="container h-20 mx-auto flex items-center justify-between">
         <Logo />
-        {isAuthenticatedRoute && (
+        {user && (
           <nav aria-label="Sesión">
             <Logout />
           </nav>
