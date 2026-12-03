@@ -165,6 +165,10 @@ p {
   @apply min-h-[calc(100svh-5rem)];
 }
 
+@utility section-padding {
+  @apply py-10 md:py-20;
+}
+
 @utility card {
   @apply bg-card p-6 sm:p-8 border rounded-lg;
 }
