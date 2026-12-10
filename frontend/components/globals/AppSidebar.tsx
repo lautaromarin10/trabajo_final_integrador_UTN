@@ -8,6 +8,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import Logout from "./Logout";
+import UserBadge from "./UserBadge";
 
 export function AppSidebar() {
   return (
@@ -20,6 +21,7 @@ export function AppSidebar() {
         <SidebarGroup />
       </SidebarContent>
       <SidebarFooter>
+        <UserBadge />
         <Logout />
       </SidebarFooter>
     </Sidebar>
