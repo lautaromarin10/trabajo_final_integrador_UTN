@@ -1,13 +1,7 @@
-export const logoutUser = async (): Promise<void> => {
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/logout`,
-    {
-      method: "POST",
-      credentials: "include",
-    },
-  );
+import { apiFetch } from "../base/apiFetch";
 
-  if (!response.ok) {
-    throw new Error(`No se pudo cerrar la sesión: ${response.status}`);
-  }
+export const logoutUser = async (): Promise<void> => {
+  return await apiFetch("/auth/logout", {
+    method: "POST",
+  });
 };
