@@ -1,4 +1,5 @@
 import { Persona } from "./persona";
+import { Rol } from "./rol";
 
 export interface Usuario_portal {
   id: number;
@@ -7,7 +8,7 @@ export interface Usuario_portal {
   deleted: boolean;
   deleted_at: string | null;
   persona_id: number | null;
-  role: "admin" | "user";
+  role: Rol;
   email: string;
   ultimo_ingreso: string | null;
   persona: Persona;

@@ -3,12 +3,12 @@ import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  SidebarGroup,
   SidebarHeader,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import Logout from "./Logout";
 import UserBadge from "./UserBadge";
+import { SidebarLinks } from "./SidebarLinks";
 
 export function AppSidebar() {
   return (
@@ -17,8 +17,7 @@ export function AppSidebar() {
         <SidebarTrigger />
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup />
-        <SidebarGroup />
+        <SidebarLinks />
       </SidebarContent>
       <SidebarFooter>
         <UserBadge />
