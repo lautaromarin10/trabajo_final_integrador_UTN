@@ -5,6 +5,7 @@ import {
 } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/globals/AppSidebar";
 import Logo from "@/components/globals/Logo";
+import { Suspense } from "react";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -15,7 +16,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SidebarTrigger />
           <Logo />
         </header>
-        {children}
+        <Suspense>{children}</Suspense>
       </SidebarInset>
     </SidebarProvider>
   );
