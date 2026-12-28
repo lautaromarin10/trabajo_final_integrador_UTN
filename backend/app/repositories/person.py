@@ -46,9 +46,17 @@ class PersonRepository(Repository[Person]):
                 func.lower(col(Person.apellido)).like(f"%{apellido.lower()}%")
             )
         if tipo_documento:
-            filters.append(col(Person.tipo_documento) == tipo_documento)
+            filters.append(
+                func.lower(col(Person.tipo_documento)).like(
+                    f"%{tipo_documento.lower()}%"
+                )
+            )
         if numero_documento:
-            filters.append(col(Person.numero_documento) == numero_documento)
+            filters.append(
+                func.lower(col(Person.numero_documento)).like(
+                    f"%{numero_documento.lower()}%"
+                )
+            )
 
         total = self.session.exec(
             select(func.count()).select_from(Person).where(*filters)

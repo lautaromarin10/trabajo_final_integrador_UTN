@@ -15,12 +15,22 @@ def _ensure_document_available(
         tipo_documento, numero_documento, exclude_person_id
     )
     if existing:
-        detail = (
-            "La persona ya está eliminada; debe reactivarse en lugar de crear otra"
-            if existing.deleted
-            else "Ya existe una persona registrada con ese número y tipo de documento"
+        if existing.deleted:
+            raise HTTPException(
+                status_code=409,
+                detail={
+                    "message": (
+                        "La persona ya está eliminada; "
+                        "debe reactivarse en lugar de crear otra"
+                    ),
+                    "code": "person_deleted",
+                    "person_id": existing.id,
+                },
+            )
+        raise HTTPException(
+            status_code=409,
+            detail="Ya existe una persona registrada con ese número y tipo de documento",
         )
-        raise HTTPException(status_code=409, detail=detail)
 
 
 def create_person(data: PersonCreate, unit_of_work: UnitOfWork) -> Person:
@@ -88,6 +98,12 @@ def update_person(
 def delete_person(unit_of_work: UnitOfWork, person_id: int) -> Person:
 
     person = get_person(unit_of_work, person_id)
+    linked_user = unit_of_work.portal_users.get_by_persona_id(person_id)
+    if linked_user is not None:
+        raise HTTPException(
+            status_code=409,
+            detail="No se puede eliminar una persona asociada a un usuario del portal",
+        )
     return unit_of_work.persons.soft_delete(person)
 
 

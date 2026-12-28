@@ -45,8 +45,8 @@ export const links: Link[] = [
   },
   {
     icon: Contact,
-    label: "Clientes",
-    href: "/admin/clientes",
+    label: "Personas",
+    href: "/admin/personas",
     visible: ["admin"],
   },
   {

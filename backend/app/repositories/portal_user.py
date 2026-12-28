@@ -27,6 +27,11 @@ class PortalUserRepository(Repository[PortalUser]):
             )
         ).first()
 
+    def get_by_persona_id(self, persona_id: int) -> PortalUser | None:
+        return self.session.exec(
+            select(PortalUser).where(PortalUser.persona_id == persona_id)
+        ).first()
+
     def get_page(
         self,
         skip: int,
