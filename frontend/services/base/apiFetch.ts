@@ -8,24 +8,52 @@ interface ApiFetchOptions {
 
 const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
-const getErrorMessage = (data: unknown, status: number): string => {
+export class ApiError extends Error {
+  status: number;
+  detail: unknown;
+
+  constructor(message: string, status: number, detail: unknown) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.detail = detail;
+  }
+}
+
+const getErrorDetail = (data: unknown): unknown => {
   if (typeof data === "object" && data !== null && "detail" in data) {
-    if (typeof data.detail === "string") {
-      return data.detail;
-    }
+    return data.detail;
+  }
+  return data;
+};
 
-    if (Array.isArray(data.detail)) {
-      const messages = data.detail.flatMap((issue) =>
-        typeof issue === "object" &&
-        issue !== null &&
-        "msg" in issue &&
-        typeof issue.msg === "string"
-          ? [issue.msg]
-          : [],
-      );
+const getErrorMessage = (data: unknown, status: number): string => {
+  const detail = getErrorDetail(data);
 
-      if (messages.length) return messages.join(". ");
-    }
+  if (typeof detail === "string") {
+    return detail;
+  }
+
+  if (
+    typeof detail === "object" &&
+    detail !== null &&
+    "message" in detail &&
+    typeof detail.message === "string"
+  ) {
+    return detail.message;
+  }
+
+  if (Array.isArray(detail)) {
+    const messages = detail.flatMap((issue) =>
+      typeof issue === "object" &&
+      issue !== null &&
+      "msg" in issue &&
+      typeof issue.msg === "string"
+        ? [issue.msg]
+        : [],
+    );
+
+    if (messages.length) return messages.join(". ");
   }
 
   return `Ocurrió un error: ${status}`;
@@ -56,7 +84,11 @@ export const apiFetch = async <T>(
   const data = text ? JSON.parse(text) : null;
 
   if (!response.ok) {
-    throw new Error(getErrorMessage(data, response.status));
+    throw new ApiError(
+      getErrorMessage(data, response.status),
+      response.status,
+      getErrorDetail(data),
+    );
   }
 
   return data as T;
