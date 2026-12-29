@@ -1,6 +1,6 @@
-import SignUpForm from "@/components/auth/SignUpForm";
-import Logo from "@/components/globals/Logo";
-import { generateMetadata } from "@/utils/globals/generateMetadata";
+import SignUpForm from "@modules/auth/components/SignUpForm";
+import Logo from "@globals/components/Logo";
+import { generateMetadata } from "@globals/utils/generateMetadata";
 import Link from "next/link";
 
 export const metadata = generateMetadata({

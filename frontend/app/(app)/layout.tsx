@@ -2,9 +2,9 @@ import {
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
-} from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/globals/AppSidebar";
-import Logo from "@/components/globals/Logo";
+} from "@globals/components/ui/sidebar";
+import { AppSidebar } from "@globals/components/AppSidebar";
+import Logo from "@globals/components/Logo";
 import { Suspense } from "react";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

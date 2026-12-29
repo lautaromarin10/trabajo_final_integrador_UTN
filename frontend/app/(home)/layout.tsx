@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { generateMetadata } from "@/utils/globals/generateMetadata";
-import Header from "@/components/globals/Header";
+import { generateMetadata } from "@globals/utils/generateMetadata";
+import Header from "@globals/components/Header";
 
 export const metadata: Metadata = generateMetadata({
   title: "Lumatha Hotel",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "@/styles/globals.css";
-import { generateMetadata } from "@/utils/globals/generateMetadata";
+import "@globals/styles/globals.css";
+import { generateMetadata } from "@globals/utils/generateMetadata";
 import { cn } from "cn";
 import { Providers } from "./Providers";
 
