@@ -1,32 +1,42 @@
 # Cómo organizamos las carpetas
 
-Organizamos el código por responsabilidad: lo que se comparte va en carpetas comunes y lo específico de una funcionalidad tiene que quedar cerca de ella.
+El código se organiza por dominio. Cada funcionalidad vive en su módulo con sus componentes, hooks, services y utils.
 
-## `components/`
+Lo que se comparte entre varios modulos va en `/globals` y las rutas de Next.js deben ir en `app/`
 
-- `globals/`: componentes que aparecen en distintas partes de la app, como el
-  `Header`, la navegación o el `Logo`.
-- `ui/`: componentes visuales reutilizables, como los de shadcn/ui (`Button`,
-  `Input`, `Select`, etc.). Van las piezas genéricas, no componentes con
-  lógica de un dominio.
-- `[dominio]/`: componentes propios de una funcionalidad. Por ejemplo, los
-  formularios de login y signup van en `auth/`.
+## `app/`
 
-## `hooks/` y `services/`
+Páginas, layouts y providers de Next.js. No concentra lógica de dominio pero si puede importar desde `/globals` y la propia carpeta de dominio.
 
-Ordenarlos por dominio cuando estén ligados a una funcionalidad: por ejemplo,
-`hooks/auth/` o `services/auth/`. Si algo es realmente compartido y no pertenece
-a ningún dominio, puede ir en la raíz de su carpeta.
+## `modules/`
 
-## `types/`
+Cada dominio tiene su carpeta donde se separa por responsabilidad:
 
-Acá van los tipos del dominio, como `Persona` o `UsuarioPortal`. Las props y los
-tipos que usa un solo componente dejarlos en el mismo archivo del componente. Si
-los necesitan varios componentes, ahí sí tiene sentido compartirlos.
+- `components/`: formularios, cards y piezas propias de ese dominio.
+- `hooks/`: hooks de ese dominio.
+- `services/`: llamadas HTTP de ese dominio.
+- `utils/`: helpers que solo usa ese dominio.
 
-## `utils/`
+Si el módulo necesita otra carpeta propia, como `columns/` para las columnas de una tabla, puede vivir ahí. Lo que es de un solo dominio no se sube a `globals/`.
 
-Si una utilidad es de un dominio, guardarla ahí; por ejemplo,
-`utils/auth/regex.ts`. Si sirve en distintas partes y no es de un dominio en
-particular, puede ir directamente en `utils/`. No hace falta crear un helper
-compartido para algo que se usa una sola vez.
+## `globals/`
+
+Elementos compartidos a lo largo de toda la aplicación:
+
+- `components/`: piezas que aparecen en distintas partes de la app, como el `Header`, los links, el `Logo` o el listado genérico.
+- `components/ui/`: componentes visuales de shadcn/ui (`Button`, `Input`, `Select`, etc.). No deben contener lógica de negoció.
+- `hooks/`, `services/`, `utils/`: código compartido, como `useListingState`, `apiFetch` o `getErrorMessage`.
+- `types/`: tipos que usan varios módulos o el shell, como `Persona`, `Rol` o `ResponsePage`.
+- `styles/`: estilos globales, incluido `globals.css`.
+
+Las props y los tipos que usa un solo componente se dejan en el mismo archivo del componente.
+
+`globals/` puede importar de un módulo cuando el shell lo necesita, por ejemplo el sidebar o el logout que dependen de la sesión.
+
+## Imports
+
+Usar los alias de `tsconfig`:
+
+- `@modules/...` para código de un dominio, por ejemplo `@modules/person/components/CreatePersonForm`.
+- `@globals/...` para código compartido, por ejemplo `@globals/components/ui/button`.
+- `@/...` queda para lo que sigue en la raíz del frontend, como `app/`.

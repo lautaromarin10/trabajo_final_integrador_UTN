@@ -1,15 +1,15 @@
 "use client";
 
-import CreatePersonForm from "@/components/admin/person/CreatePersonForm";
-import DeletePersonButton from "@/components/admin/person/DeletePersonButton";
-import PersonCard from "@/components/admin/person/PersonCard";
-import UpdatePersonForm from "@/components/admin/person/UpdatePersonForm";
-import DataListing from "@/components/globals/DataListing";
-import { ButtonGroup } from "@/components/ui/button-group";
-import { columns } from "@/hooks/admin/person/person-columns";
-import usePerson from "@/hooks/admin/person/usePerson";
-import useListingState from "@/hooks/useListingState";
-import { Persona } from "@/types/persona";
+import CreatePersonForm from "@modules/person/components/CreatePersonForm";
+import DeletePersonButton from "@modules/person/components/DeletePersonButton";
+import PersonCard from "@modules/person/components/PersonCard";
+import UpdatePersonForm from "@modules/person/components/UpdatePersonForm";
+import DataListing from "@globals/components/DataListing";
+import { ButtonGroup } from "@globals/components/ui/button-group";
+import { columns } from "@/modules/person/columns/person-columns";
+import usePerson from "@modules/person/hooks/usePerson";
+import useListingState from "@globals/hooks/useListingState";
+import { Persona } from "@globals/types/persona";
 import { ColumnDef } from "@tanstack/react-table";
 
 const filters = [
