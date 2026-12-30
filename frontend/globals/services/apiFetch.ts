@@ -7,6 +7,14 @@ interface ApiFetchOptions {
 }
 
 const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+const AUTH_PATHS_WITHOUT_REFRESH = new Set([
+  "/auth/login",
+  "/auth/refresh",
+  "/auth/register",
+  "/auth/logout",
+]);
+
+let refreshPromise: Promise<boolean> | null = null;
 
 export class ApiError extends Error {
   status: number;
@@ -59,6 +67,28 @@ const getErrorMessage = (data: unknown, status: number): string => {
   return `Ocurrió un error: ${status}`;
 };
 
+const redirectToSignIn = () => {
+  if (typeof window === "undefined") return;
+  if (window.location.pathname.startsWith("/auth/")) return;
+  window.location.replace("/auth/signin");
+};
+
+const refreshSession = async (): Promise<boolean> => {
+  if (!refreshPromise) {
+    refreshPromise = fetch(`${BASE_URL}/auth/refresh`, {
+      method: "POST",
+      credentials: "include",
+    })
+      .then((response) => response.ok)
+      .catch(() => false)
+      .finally(() => {
+        refreshPromise = null;
+      });
+  }
+
+  return refreshPromise;
+};
+
 export const apiFetch = async <T>(
   path: string,
   options: ApiFetchOptions = {},
@@ -69,16 +99,28 @@ export const apiFetch = async <T>(
     ? `?${new URLSearchParams(queryParams).toString()}`
     : "";
 
-  const response = await fetch(`${BASE_URL}${path}${query}`, {
-    ...rest,
-    credentials: "include",
-    headers: {
-      ...(body !== undefined && { "Content-Type": "application/json" }),
-      ...headers,
-    },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-    signal: options.signal,
-  });
+  const send = () =>
+    fetch(`${BASE_URL}${path}${query}`, {
+      ...rest,
+      credentials: "include",
+      headers: {
+        ...(body !== undefined && { "Content-Type": "application/json" }),
+        ...headers,
+      },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      signal: options.signal,
+    });
+
+  let response = await send();
+
+  if (response.status === 401 && !AUTH_PATHS_WITHOUT_REFRESH.has(path)) {
+    if (await refreshSession()) {
+      response = await send();
+    }
+    if (response.status === 401) {
+      redirectToSignIn();
+    }
+  }
 
   const text = await response.text();
   const data = text ? JSON.parse(text) : null;

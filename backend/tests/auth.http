@@ -38,8 +38,12 @@ Content-Type: application/json
   "role": "admin"
 }
 
+### Rechazar la renovación sin refresh token
+# Esperado: 401
+POST {{baseUrl}}/auth/refresh
+
 ### Iniciar sesión con credenciales válidas
-# Esperado: 200; establece una cookie HttpOnly "access_token" y responde expires_in.
+# Esperado: 200; establece cookies HttpOnly "access_token" y "refresh_token" y responde expires_in.
 # Configurá email y password con una cuenta existente.
 # @name login
 POST {{baseUrl}}/auth/login
@@ -53,11 +57,18 @@ Content-Type: application/json
 ### Obtener el perfil del usuario autenticado
 # Esperado: 200; incluye los datos de la cuenta y la persona vinculada.
 GET {{baseUrl}}/auth/me
-Authorization: Bearer {{login.response.body.$.access_token}}
+
+### Renovar la sesión con el refresh token
+# Esperado: 200; rota las cookies "access_token" y "refresh_token" y responde expires_in.
+POST {{baseUrl}}/auth/refresh
 
 ### Cerrar sesión
-# Esperado: 204; elimina la cookie HttpOnly "access_token".
+# Esperado: 204; revoca el refresh token y elimina las cookies HttpOnly.
 POST {{baseUrl}}/auth/logout
+
+### Rechazar la renovación después del logout
+# Esperado: 401
+POST {{baseUrl}}/auth/refresh
 
 ### Rechazar consulta de perfil sin autenticación
 # Esperado: 401
